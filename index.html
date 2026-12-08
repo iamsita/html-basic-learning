@@ -12,6 +12,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #1e293b;
@@ -61,6 +65,12 @@
 
         .nav ul li a {
             color: #fff;
+            transition: color 0.3s ease;
+        }
+
+        .nav ul li a:hover,
+        .nav ul li a.active {
+            color: #38bdf8;
         }
 
         /* banner */
@@ -131,9 +141,26 @@
             border-radius: 5px;
         }
 
-        .services-item img {
+        .services-item img,
+        .portfolio-item img {
             width: 100%;
+            height: 200px;
+            object-fit: cover;
             border-radius: 5px;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        .services-item .placeholder,
+        .portfolio-item .placeholder {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 5px;
+            color: #64748b;
+            font-size: 14px;
         }
 
         .services-item h3 {
@@ -290,7 +317,7 @@
             <h2>Our Services</h2>
             <div class="services-box">
                 <div class="services-item">
-                    <img src="assets/images/image1.png" alt="Web Design" />
+                    <div class="placeholder">Web Design</div>
                     <h3>Web Design</h3>
                     <p>
                         Lorem ipsum dolor sit amet consectetur adipisicing elit.
@@ -298,7 +325,7 @@
                     </p>
                 </div>
                 <div class="services-item">
-                    <img src="assets/images/image2.png" alt="Web Development" />
+                    <div class="placeholder">Web Development</div>
                     <h3>Web Development</h3>
                     <p>
                         Lorem ipsum dolor sit amet consectetur adipisicing elit.
@@ -306,7 +333,7 @@
                     </p>
                 </div>
                 <div class="services-item">
-                    <img src="assets/images/image3.png" alt="SEO" />
+                    <div class="placeholder">SEO</div>
                     <h3>SEO</h3>
                     <p>
                         Lorem ipsum dolor sit amet consectetur adipisicing elit.
@@ -324,22 +351,22 @@
             <h2>Our Portfolio</h2>
             <div class="portfolio-box">
                 <div class="portfolio-item">
-                    <img src="assets/images/image1.png" alt="Project 1" />
+                    <div class="placeholder">Project 1</div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="assets/images/image2.png" alt="Project 2" />
+                    <div class="placeholder">Project 2</div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="assets/images/image3.png" alt="Project 3" />
+                    <div class="placeholder">Project 3</div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="assets/images/image4.png" alt="Project 4" />
+                    <div class="placeholder">Project 4</div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="assets/images/image3.png" alt="Project 5" />
+                    <div class="placeholder">Project 5</div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="assets/images/image2.png" alt="Project 6" />
+                    <div class="placeholder">Project 6</div>
                 </div>
             </div>
         </div>
@@ -363,10 +390,67 @@
     <!-- footer -->
     <footer>
         <div class="container">
-            <p>&copy; 2020 Portfolio. All Rights Reserved.</p>
+            <p>&copy; 2026 Portfolio. All Rights Reserved.</p>
         </div>
     </footer>
     <!-- footer end -->
-</body>
 
+    <script>
+        // Active nav highlighting on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav ul li a');
+
+        function setActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', setActiveNav);
+        window.addEventListener('load', setActiveNav);
+
+        // Contact form handling
+        const form = document.querySelector('.contact form');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+
+            // Simulate form submission (replace with actual endpoint)
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            alert('Message sent successfully! (Demo only - connect to Formspree/Netlify for real submissions)');
+            form.reset();
+            btn.textContent = originalText;
+            btn.disabled = false;
+        });
+
+        // Smooth scroll for older browsers (polyfill)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
 </html>
